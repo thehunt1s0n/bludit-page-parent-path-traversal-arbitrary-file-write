@@ -3,7 +3,7 @@
 
 ## Summary
 
-Bludit through 3.22.0, and 4.0.0-alpha-1, has an Insecure Direct Object Reference (IDOR) / missing authorization vulnerability in the image AJAX endpoints /admin/ajax/list-images, /admin/ajax/upload-images and /admin/ajax/delete-image. When the default IMAGE_RESTRICT setting is enabled, these endpoints use the page uuid supplied in the request to access bl-content/uploads/pages/<uuid>/ without checking that the page belongs to the caller. An authenticated user with the Author role can list, upload files to, and delete files from the media of any other user's page, including administrators' pages. Uploaded files are publicly served from the site.
+Bludit through 3.22.0, and 4.0.0-alpha-1, has a path traversal vulnerability in page creation. When an administrator has disabled Extreme Friendly URL (extremeFriendly=false), Text::cleanUrl() in bl-kernel/helpers/text.class.php keeps "." and "/" characters, so an authenticated user with the Author role can set parent=.. in a POST /admin/new-content request to create a page whose key is "../<slug>". Bludit then creates a directory and writes the page's index.txt one level above the bl-content/pages/ directory, inside bl-content/. The write is bounded to a new directory one level up with a fixed filename and text content, so there is no file overwrite and no code execution.
 
 ## Disclosure & Acknowledgment
 
