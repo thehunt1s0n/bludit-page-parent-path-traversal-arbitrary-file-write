@@ -3,6 +3,7 @@
 
 ## Summary
 
+Bludit through 3.22.0, and 4.0.0-alpha-1, has an Insecure Direct Object Reference (IDOR) / missing authorization vulnerability in the image AJAX endpoints /admin/ajax/list-images, /admin/ajax/upload-images and /admin/ajax/delete-image. When the default IMAGE_RESTRICT setting is enabled, these endpoints use the page uuid supplied in the request to access bl-content/uploads/pages/<uuid>/ without checking that the page belongs to the caller. An authenticated user with the Author role can list, upload files to, and delete files from the media of any other user's page, including administrators' pages. Uploaded files are publicly served from the site.
 
 ## Disclosure & Acknowledgment
 
